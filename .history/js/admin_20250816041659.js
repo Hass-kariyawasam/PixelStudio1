@@ -1,0 +1,194 @@
+// Admin JavaScript file for PixelStudio website
+
+// Wait for the DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Admin authentication
+    const auth = window.firebaseAuth;
+    
+    // Check if user is logged in
+    auth.onAuthStateChanged(user => {
+        if (!user) {
+            // Redirect to login page if not authenticated
+            window.location.href = '../index.html';
+        } else {
+            console.log('Admin authenticated:', user.email);
+            // You can display admin user info or customize the UI based on the user
+        }
+    });
+    
+    // Tab switching functionality for admin dashboard
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    if (tabButtons.length > 0 && tabContents.length > 0) {
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('text-indigo-600', 'dark:text-indigo-400', 'font-medium');
+                    btn.classList.add('text-gray-500', 'dark:text-gray-400');
+                });
+                tabContents.forEach(content => content.classList.add('hidden'));
+                
+                // Add active class to clicked button
+                button.classList.remove('text-gray-500', 'dark:text-gray-400');
+                button.classList.add('text-indigo-600', 'dark:text-indigo-400', 'font-medium');
+                
+                // Show corresponding content
+                const tabContent = document.getElementById(`${tabName}-tab`);
+                if (tabContent) {
+                    tabContent.classList.remove('hidden');
+                }
+            });
+        });
+    }
+    
+    // Order status update functionality
+    const orderActionButtons = document.querySelectorAll('table button');
+    
+    orderActionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const action = this.querySelector('i').className;
+            const orderId = this.closest('tr').cells[0].textContent;
+            
+            if (action.includes('fa-edit')) {
+                // Edit order functionality
+                console.log('Edit order:', orderId);
+                // In a real implementation, this would open an edit form
+            } else if (action.includes('fa-check')) {
+                // Approve order functionality
+                console.log('Approve order:', orderId);
+                // In a real implementation, this would update the order status in Firebase
+                updateOrderStatus(orderId, 'Approved');
+            } else if (action.includes('fa-trash')) {
+                // Delete order functionality
+                console.log('Delete order:', orderId);
+                // In a real implementation, this would delete the order from Firebase
+                if (confirm('Are you sure you want to delete this order?')) {
+                    deleteOrder(orderId);
+                }
+            }
+        });
+    });
+    
+    // Portfolio item management
+    const addPortfolioItemButton = document.getElementById('addPortfolioItem');
+    
+    if (addPortfolioItemButton) {
+        addPortfolioItemButton.addEventListener('click', function() {
+            console.log('Add new portfolio item');
+            // In a real implementation, this would open a form to add a new portfolio item
+        });
+    }
+    
+    // Service management
+    const addServiceButton = document.getElementById('addService');
+    
+    if (addServiceButton) {
+        addServiceButton.addEventListener('click', function() {
+            console.log('Add new service');
+            // In a real implementation, this would open a form to add a new service
+        });
+    }
+    
+    // Service option selection
+    const serviceOptions = document.querySelectorAll('.service-option');
+    
+    serviceOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            // Remove active class from all options
+            serviceOptions.forEach(opt => {
+                opt.classList.remove('border-indigo-500');
+                opt.classList.add('border-gray-300', 'dark:border-gray-600');
+            });
+            
+            // Add active class to clicked option
+            this.classList.remove('border-gray-300', 'dark:border-gray-600');
+            this.classList.add('border-indigo-500');
+            
+            // Check the radio button
+            const radio = this.querySelector('input[type="radio"]');
+            if (radio) {
+                radio.checked = true;
+            }
+        });
+    });
+    
+    console.log('Admin dashboard initialized');
+});
+
+// Function to update order status
+function updateOrderStatus(orderId, status) {
+    // In a real implementation, this would update the order status in Firebase
+    console.log(`Updating order ${orderId} status to ${status}`);
+    
+    // Example Firebase update (commented out since we don't have the full implementation):
+    /*
+    const db = window.firebaseDB;
+    db.collection('orders').doc(orderId).update({
+        status: status,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    })
+    .then(() => {
+        console.log('Order status updated successfully');
+        // Update the UI to reflect the new status
+        updateOrderStatusInUI(orderId, status);
+    })
+    .catch(error => {
+        console.error('Error updating order status:', error);
+    });
+    */
+}
+
+// Function to delete an order
+function deleteOrder(orderId) {
+    // In a real implementation, this would delete the order from Firebase
+    console.log(`Deleting order ${orderId}`);
+    
+    // Example Firebase delete (commented out since we don't have the full implementation):
+    /*
+    const db = window.firebaseDB;
+    db.collection('orders').doc(orderId).delete()
+    .then(() => {
+        console.log('Order deleted successfully');
+        // Remove the order from the UI
+        removeOrderFromUI(orderId);
+    })
+    .catch(error => {
+        console.error('Error deleting order:', error);
+    });
+    */
+}
+
+// Function to update order status in UI
+function updateOrderStatusInUI(orderId, status) {
+    // Find the order row in the table and update its status
+    const orderRows = document.querySelectorAll('tbody tr');
+    orderRows.forEach(row => {
+        if (row.cells[0].textContent === orderId) {
+            const statusCell = row.cells[4];
+            statusCell.innerHTML = `<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
+                status === 'Approved' ? 'bg-green-100 text-green-800' :
+                'bg-blue-100 text-blue-800'
+            }">${status}</span>`;
+        }
+    });
+}
+
+// Function to remove order from UI
+function removeOrderFromUI(orderId) {
+    // Find the order row in the table and remove it
+    const orderRows = document.querySelectorAll('tbody tr');
+    orderRows.forEach(row => {
+        if (row.cells[0].textContent === orderId) {
+            row.remove();
+        }
+    });
+}
+
+// Export functions for use in other scripts if needed
+window.updateOrderStatus = updateOrderStatus;
+window.deleteOrder = deleteOrder;

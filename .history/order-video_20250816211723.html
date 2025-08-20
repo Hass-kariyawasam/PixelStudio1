@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order Video Editing services from PixelStudio - Creative Designs for Your Brand">
+    <title>Order Video Editing - PixelStudio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                    <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">PixelStudio</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order-tracking.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Track Order</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition duration-300">Order Now</a>
+                    
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuButton" class="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 py-4">
+                <div class="flex flex-col space-y-3 px-4">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order-tracking.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Track Order</a>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-center">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-indigo-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">Order Video Editing</h1>
+            <p class="text-xl max-w-2xl mx-auto">Professional video editing services to create compelling visual content</p>
+        </div>
+    </section>
+
+    <!-- Order Form -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold mb-6">Video Editing Order Form</h2>
+                
+                <div id="orderError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+                <div id="orderSuccess" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                    Your order has been submitted successfully! We'll contact you soon.
+                </div>
+                
+                <form id="videoOrderForm">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 dark:text-gray-300 mb-2">Select Package</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 cursor-pointer service-option">
+                                <input type="radio" name="package" value="basic" class="hidden" required>
+                                <h3 class="font-bold text-lg mb-2">Basic - $199</h3>
+                                <ul class="text-sm space-y-1">
+                                    <li>Up to 1 Minute</li>
+                                    <li>Basic Cuts & Transitions</li>
+                                    <li>Background Music</li>
+                                    <li>3 Business Days</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="border-2 border-indigo-500 rounded-lg p-4 cursor-pointer service-option relative">
+                                <div class="absolute top-0 right-0 bg-indigo-500 text-white px-2 py-1 text-xs font-bold rounded-bl">POPULAR</div>
+                                <input type="radio" name="package" value="standard" class="hidden" required>
+                                <h3 class="font-bold text-lg mb-2">Standard - $399</h3>
+                                <ul class="text-sm space-y-1">
+                                    <li>Up to 3 Minutes</li>
+                                    <li>Professional Transitions</li>
+                                    <li>Text Overlays</li>
+                                    <li>Color Correction</li>
+                                    <li>2 Business Days</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 cursor-pointer service-option">
+                                <input type="radio" name="package" value="premium" class="hidden" required>
+                                <h3 class="font-bold text-lg mb-2">Premium - $699</h3>
+                                <ul class="text-sm space-y-1">
+                                    <li>Up to 5 Minutes</li>
+                                    <li>Advanced Effects</li>
+                                    <li>Animated Graphics</li>
+                                    <li>Voiceover Integration</li>
+                                    <li>Priority Support</li>
+                                    <li>24hr Delivery</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="videoType" class="block text-gray-700 dark:text-gray-300 mb-2">Video Type</label>
+                        <select id="videoType" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" required>
+                            <option value="">Select a video type</option>
+                            <option value="commercial">Commercial/Ad</option>
+                            <option value="corporate">Corporate</option>
+                            <option value="event">Event</option>
+                            <option value="tutorial">Tutorial/How-to</option>
+                            <option value="social">Social Media</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="companyName" class="block text-gray-700 dark:text-gray-300 mb-2">Company/Brand Name</label>
+                        <input type="text" id="companyName" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="description" class="block text-gray-700 dark:text-gray-300 mb-2">Video Description</label>
+                        <textarea id="description" rows="3" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="Describe your video concept and goals" required></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="footage" class="block text-gray-700 dark:text-gray-300 mb-2">Footage Availability</label>
+                        <select id="footage" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" required>
+                            <option value="provided">I will provide all footage</option>
+                            <option value="partial">I will provide some footage</option>
+                            <option value="none">I need help with footage creation</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="duration" class="block text-gray-700 dark:text-gray-300 mb-2">Desired Video Duration (seconds)</label>
+                        <input type="number" id="duration" min="10" max="300" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="e.g., 60" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="referenceVideos" class="block text-gray-700 dark:text-gray-300 mb-2">Reference Videos (Optional)</label>
+                        <input type="text" id="referenceVideos" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="e.g., https://example1.com, https://example2.com">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">List videos you like for inspiration</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 dark:text-gray-300 mb-2">Required Elements</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="elements" value="text" class="mr-2">
+                                <span>Text Overlays</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="elements" value="music" class="mr-2">
+                                <span>Background Music</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="elements" value="voiceover" class="mr-2">
+                                <span>Voiceover</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="elements" value="logo" class="mr-2">
+                                <span>Logo Animation</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="elements" value="transitions" class="mr-2">
+                                <span>Transitions</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="elements" value="effects" class="mr-2">
+                                <span>Special Effects</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="deadline" class="block text-gray-700 dark:text-gray-300 mb-2">Preferred Deadline (Optional)</label>
+                        <input type="date" id="deadline" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="additionalInfo" class="block text-gray-700 dark:text-gray-300 mb-2">Additional Information</label>
+                        <textarea id="additionalInfo" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="Any other details you'd like to share"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-md transition duration-300">
+                        Submit Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                        <h2 class="text-2xl font-bold">PixelStudio</h2>
+                    </div>
+                    <p class="mb-4">Creative Designs for Your Brand</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-400 hover:text-white">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="services.html#logo-design" class="text-gray-400 hover:text-white">Logo Design</a></li>
+                        <li><a href="services.html#packaging-design" class="text-gray-400 hover:text-white">Packaging Design</a></li>
+                        <li><a href="services.html#web-design" class="text-gray-400 hover:text-white">Web Design</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">View All Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-indigo-400"></i>
+                            <span>info@pixelstudio.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2 text-indigo-400"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-indigo-400"></i>
+                            <span>123 Design Street, Creative City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 PixelStudio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Service option selection
+            const serviceOptions = document.querySelectorAll('.service-option');
+            serviceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    serviceOptions.forEach(opt => {
+                        opt.classList.remove('border-indigo-500');
+                        opt.classList.add('border-gray-300', 'dark:border-gray-600');
+                    });
+                    
+                    // Add active class to clicked option
+                    this.classList.remove('border-gray-300', 'dark:border-gray-600');
+                    this.classList.add('border-indigo-500');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                });
+            });
+            
+            // Order form submission
+            const orderForm = document.getElementById('videoOrderForm');
+            if (orderForm) {
+                orderForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const package = document.querySelector('input[name="package"]:checked').value;
+                    const videoType = document.getElementById('videoType').value;
+                    const companyName = document.getElementById('companyName').value;
+                    const description = document.getElementById('description').value;
+                    const footage = document.getElementById('footage').value;
+                    const duration = document.getElementById('duration').value;
+                    const deadline = document.getElementById('deadline').value;
+                    const additionalInfo = document.getElementById('additionalInfo').value;
+                    
+                    // Get reference videos
+                    const referenceVideos = document.getElementById('referenceVideos').value;
+                    
+                    // Get selected elements
+                    const elementCheckboxes = document.querySelectorAll('input[name="elements"]:checked');
+                    const elements = Array.from(elementCheckboxes).map(cb => cb.value);
+                    
+                    // In a real implementation, you would send this data to your backend
+                    console.log('Order submitted:', {
+                        service: 'Video Editing',
+                        package,
+                        videoType,
+                        companyName,
+                        description,
+                        footage,
+                        duration,
+                        elements,
+                        referenceVideos,
+                        deadline,
+                        additionalInfo
+                    });
+                    
+                    // Show success message
+                    document.getElementById('orderSuccess').classList.remove('hidden');
+                    document.getElementById('orderError').classList.add('hidden');
+                    
+                    // Reset form after 3 seconds
+                    setTimeout(() => {
+                        orderForm.reset();
+                        // Reset service options
+                        serviceOptions.forEach(opt => {
+                            opt.classList.remove('border-indigo-500');
+                            opt.classList.add('border-gray-300', 'dark:border-gray-600');
+                        });
+                        document.getElementById('orderSuccess').classList.add('hidden');
+                    }, 3000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

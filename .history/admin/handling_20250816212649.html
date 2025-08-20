@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Handling for PixelStudio - Creative Designs for Your Brand">
+    <title>Admin Handling - PixelStudio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                    <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">PixelStudio Admin</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <button id="logoutButton" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md transition duration-300">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row">
+            <!-- Sidebar -->
+            <div class="md:w-1/4 mb-8 md:mb-0 md:pr-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold mb-4">Admin Menu</h2>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="dashboard.html" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a href="orders.html" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-shopping-cart mr-2"></i>Orders
+                            </a>
+                        </li>
+                        <li>
+                            <a href="portfolio.html" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-images mr-2"></i>Portfolio
+                            </a>
+                        </li>
+                        <li>
+                            <a href="services.html" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-concierge-bell mr-2"></i>Services
+                            </a>
+                        </li>
+                        <li>
+                            <a href="users.html" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-users mr-2"></i>Users
+                            </a>
+                        </li>
+                        <li>
+                            <a href="settings.html" class="block py-2 px-4 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-cog mr-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Main Content Area -->
+            <div class="md:w-3/4">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h1 class="text-2xl font-bold mb-6">Admin Handling</h1>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-indigo-50 dark:bg-indigo-900 rounded-lg p-6">
+                            <h2 class="text-xl font-bold mb-4">Order Management</h2>
+                            <p class="mb-4">Manage customer orders, update status, and track progress.</p>
+                            <a href="orders.html" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">
+                                Manage Orders
+                            </a>
+                        </div>
+                        
+                        <div class="bg-green-50 dark:bg-green-900 rounded-lg p-6">
+                            <h2 class="text-xl font-bold mb-4">Portfolio Management</h2>
+                            <p class="mb-4">Add, edit, or remove portfolio items and categories.</p>
+                            <a href="portfolio.html" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">
+                                Manage Portfolio
+                            </a>
+                        </div>
+                        
+                        <div class="bg-yellow-50 dark:bg-yellow-900 rounded-lg p-6">
+                            <h2 class="text-xl font-bold mb-4">Service Management</h2>
+                            <p class="mb-4">Update service offerings, pricing, and packages.</p>
+                            <a href="services.html" class="inline-block bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">
+                                Manage Services
+                            </a>
+                        </div>
+                        
+                        <div class="bg-purple-50 dark:bg-purple-900 rounded-lg p-6">
+                            <h2 class="text-xl font-bold mb-4">User Management</h2>
+                            <p class="mb-4">View and manage user accounts and permissions.</p>
+                            <a href="users.html" class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">
+                                Manage Users
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-6">
+                        <h2 class="text-xl font-bold mb-4">Quick Stats</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+                                <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">24</div>
+                                <div class="text-gray-600 dark:text-gray-300">New Orders</div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+                                <div class="text-2xl font-bold text-green-600 dark:text-green-400">12</div>
+                                <div class="text-gray-600 dark:text-gray-300">Completed Orders</div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+                                <div class="text-2xl font-bold text-yellow-600 dark:text-yellow-400">8</div>
+                                <div class="text-gray-600 dark:text-gray-300">Pending Orders</div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+                                <div class="text-2xl font-bold text-purple-600 dark:text-purple-400">156</div>
+                                <div class="text-gray-600 dark:text-gray-300">Total Users</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p>&copy; 2023 PixelStudio Admin Panel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if Firebase is initialized
+            if (typeof firebase === 'undefined') {
+                console.error('Firebase is not initialized');
+                return;
+            }
+            
+            const auth = firebase.auth();
+            const db = firebase.firestore();
+            
+            // Auth state observer
+            auth.onAuthStateChanged(user => {
+                if (!user) {
+                    // User is not signed in, redirect to login page
+                    window.location.href = 'login.html';
+                } else {
+                    // Check if user is admin
+                    user.getIdTokenResult().then(idTokenResult => {
+                        if (idTokenResult.claims.admin !== true) {
+                            // User is not admin, redirect to login page
+                            window.location.href = 'login.html';
+                        }
+                    });
+                }
+            });
+            
+            // Logout button
+            const logoutButton = document.getElementById('logoutButton');
+            if (logoutButton) {
+                logoutButton.addEventListener('click', function() {
+                    auth.signOut().then(() => {
+                        window.location.href = 'login.html';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

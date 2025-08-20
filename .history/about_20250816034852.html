@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - PixelStudio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <header class="bg-white dark:bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                    <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">PixelStudio</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="text-indigo-600 dark:text-indigo-400 font-medium">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition duration-300">Order Now</a>
+                    <button id="mobileMenuButton" class="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 py-4">
+                <div class="flex flex-col space-y-3 px-4">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="text-indigo-600 dark:text-indigo-400 font-medium">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-center">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-indigo-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">About PixelStudio</h1>
+            <p class="text-xl max-w-2xl mx-auto">Creative Designs for Your Brand</p>
+        </div>
+    </section>
+
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center mb-16">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <h2 class="text-3xl font-bold mb-4">Our Story</h2>
+                    <p class="mb-4 text-gray-600 dark:text-gray-300">Founded in 2015, PixelStudio began as a small design studio with a big dream: to help businesses create powerful visual identities that stand out in a crowded marketplace.</p>
+                    <p class="mb-4 text-gray-600 dark:text-gray-300">What started as a two-person operation has grown into a team of talented designers, developers, and creative strategists who are passionate about transforming brands through exceptional design.</p>
+                    <p class="text-gray-600 dark:text-gray-300">Today, we work with clients ranging from startups to established enterprises, helping them tell their stories through compelling visual experiences.</p>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-96"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 PixelStudio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

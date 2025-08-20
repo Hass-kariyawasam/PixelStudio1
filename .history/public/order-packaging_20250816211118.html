@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order Packaging Design services from PixelStudio - Creative Designs for Your Brand">
+    <title>Order Packaging Design - PixelStudio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                    <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">PixelStudio</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order-tracking.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Track Order</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition duration-300">Order Now</a>
+                    
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuButton" class="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 py-4">
+                <div class="flex flex-col space-y-3 px-4">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order-tracking.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Track Order</a>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-center">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-indigo-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">Order Packaging Design</h1>
+            <p class="text-xl max-w-2xl mx-auto">Stand out on shelves with our eye-catching packaging and label designs</p>
+        </div>
+    </section>
+
+    <!-- Order Form -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold mb-6">Packaging Design Order Form</h2>
+                
+                <div id="orderError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+                <div id="orderSuccess" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                    Your order has been submitted successfully! We'll contact you soon.
+                </div>
+                
+                <form id="packagingOrderForm">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 dark:text-gray-300 mb-2">Select Package</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 cursor-pointer service-option">
+                                <input type="radio" name="package" value="basic" class="hidden" required>
+                                <h3 class="font-bold text-lg mb-2">Basic - $299</h3>
+                                <ul class="text-sm space-y-1">
+                                    <li>1 Packaging Design</li>
+                                    <li>2 Revisions</li>
+                                    <li>Print-Ready Files</li>
+                                    <li>48-72hr Delivery</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="border-2 border-indigo-500 rounded-lg p-4 cursor-pointer service-option relative">
+                                <div class="absolute top-0 right-0 bg-indigo-500 text-white px-2 py-1 text-xs font-bold rounded-bl">POPULAR</div>
+                                <input type="radio" name="package" value="standard" class="hidden" required>
+                                <h3 class="font-bold text-lg mb-2">Standard - $499</h3>
+                                <ul class="text-sm space-y-1">
+                                    <li>2 Packaging Designs</li>
+                                    <li>Unlimited Revisions</li>
+                                    <li>3D Mockups</li>
+                                    <li>Label Design Included</li>
+                                    <li>24hr Delivery</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 cursor-pointer service-option">
+                                <input type="radio" name="package" value="premium" class="hidden" required>
+                                <h3 class="font-bold text-lg mb-2">Premium - $899</h3>
+                                <ul class="text-sm space-y-1">
+                                    <li>Unlimited Designs</li>
+                                    <li>Unlimited Revisions</li>
+                                    <li>3D Mockups + Animations</li>
+                                    <li>Complete Packaging Suite</li>
+                                    <li>Priority Support</li>
+                                    <li>12hr Delivery</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="productName" class="block text-gray-700 dark:text-gray-300 mb-2">Product Name</label>
+                        <input type="text" id="productName" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="productType" class="block text-gray-700 dark:text-gray-300 mb-2">Product Type</label>
+                        <select id="productType" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" required>
+                            <option value="">Select a product type</option>
+                            <option value="food">Food & Beverage</option>
+                            <option value="cosmetics">Cosmetics & Beauty</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion & Apparel</option>
+                            <option value="health">Health & Wellness</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="description" class="block text-gray-700 dark:text-gray-300 mb-2">Product Description</label>
+                        <textarea id="description" rows="3" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="Describe your product and its key features" required></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="targetAudience" class="block text-gray-700 dark:text-gray-300 mb-2">Target Audience</label>
+                        <input type="text" id="targetAudience" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="e.g., Young professionals, Health-conscious consumers" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="packagingType" class="block text-gray-700 dark:text-gray-300 mb-2">Packaging Type</label>
+                        <select id="packagingType" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" required>
+                            <option value="">Select packaging type</option>
+                            <option value="box">Box</option>
+                            <option value="bottle">Bottle</option>
+                            <option value="bag">Bag</option>
+                            <option value="pouch">Pouch</option>
+                            <option value="tube">Tube</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="dimensions" class="block text-gray-700 dark:text-gray-300 mb-2">Packaging Dimensions (cm)</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" id="width" placeholder="Width" class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+                            <input type="number" id="height" placeholder="Height" class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+                            <input type="number" id="depth" placeholder="Depth" class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="referenceImages" class="block text-gray-700 dark:text-gray-300 mb-2">Reference Images (Optional)</label>
+                        <input type="file" id="referenceImages" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" multiple accept="image/*">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Upload any images that might help us understand your vision</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="colorPreferences" class="block text-gray-700 dark:text-gray-300 mb-2">Color Preferences</label>
+                        <input type="text" id="colorPreferences" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="e.g., Earth tones, or open to suggestions">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="materials" class="block text-gray-700 dark:text-gray-300 mb-2">Preferred Materials (Optional)</label>
+                        <input type="text" id="materials" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="e.g., Recycled cardboard, Glass">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="deadline" class="block text-gray-700 dark:text-gray-300 mb-2">Preferred Deadline (Optional)</label>
+                        <input type="date" id="deadline" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="additionalInfo" class="block text-gray-700 dark:text-gray-300 mb-2">Additional Information</label>
+                        <textarea id="additionalInfo" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" placeholder="Any other details you'd like to share"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-md transition duration-300">
+                        Submit Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                        <h2 class="text-2xl font-bold">PixelStudio</h2>
+                    </div>
+                    <p class="mb-4">Creative Designs for Your Brand</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-400 hover:text-white">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="services.html#logo-design" class="text-gray-400 hover:text-white">Logo Design</a></li>
+                        <li><a href="services.html#packaging-design" class="text-gray-400 hover:text-white">Packaging Design</a></li>
+                        <li><a href="services.html#web-design" class="text-gray-400 hover:text-white">Web Design</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">View All Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-indigo-400"></i>
+                            <span>info@pixelstudio.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2 text-indigo-400"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-indigo-400"></i>
+                            <span>123 Design Street, Creative City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 PixelStudio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Service option selection
+            const serviceOptions = document.querySelectorAll('.service-option');
+            serviceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    serviceOptions.forEach(opt => {
+                        opt.classList.remove('border-indigo-500');
+                        opt.classList.add('border-gray-300', 'dark:border-gray-600');
+                    });
+                    
+                    // Add active class to clicked option
+                    this.classList.remove('border-gray-300', 'dark:border-gray-600');
+                    this.classList.add('border-indigo-500');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                });
+            });
+            
+            // Order form submission
+            const orderForm = document.getElementById('packagingOrderForm');
+            if (orderForm) {
+                orderForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const package = document.querySelector('input[name="package"]:checked').value;
+                    const productName = document.getElementById('productName').value;
+                    const productType = document.getElementById('productType').value;
+                    const description = document.getElementById('description').value;
+                    const targetAudience = document.getElementById('targetAudience').value;
+                    const packagingType = document.getElementById('packagingType').value;
+                    const width = document.getElementById('width').value;
+                    const height = document.getElementById('height').value;
+                    const depth = document.getElementById('depth').value;
+                    const colorPreferences = document.getElementById('colorPreferences').value;
+                    const materials = document.getElementById('materials').value;
+                    const deadline = document.getElementById('deadline').value;
+                    const additionalInfo = document.getElementById('additionalInfo').value;
+                    
+                    // In a real implementation, you would send this data to your backend
+                    console.log('Order submitted:', {
+                        service: 'Packaging Design',
+                        package,
+                        productName,
+                        productType,
+                        description,
+                        targetAudience,
+                        packagingType,
+                        dimensions: { width, height, depth },
+                        colorPreferences,
+                        materials,
+                        deadline,
+                        additionalInfo
+                    });
+                    
+                    // Show success message
+                    document.getElementById('orderSuccess').classList.remove('hidden');
+                    document.getElementById('orderError').classList.add('hidden');
+                    
+                    // Reset form after 3 seconds
+                    setTimeout(() => {
+                        orderForm.reset();
+                        // Reset service options
+                        serviceOptions.forEach(opt => {
+                            opt.classList.remove('border-indigo-500');
+                            opt.classList.add('border-gray-300', 'dark:border-gray-600');
+                        });
+                        document.getElementById('orderSuccess').classList.add('hidden');
+                    }, 3000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

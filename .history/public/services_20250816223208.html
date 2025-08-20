@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our design services at PixelStudio - Logo Design, Packaging Design, Web Design, and more. Creative solutions for your brand.">
+    <title>Services - PixelStudio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                    <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">PixelStudio</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="text-indigo-600 dark:text-indigo-400 font-medium">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order-tracking.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Track Order</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition duration-300">Order Now</a>
+                    
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuButton" class="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 py-4">
+                <div class="flex flex-col space-y-3 px-4">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="text-indigo-600 dark:text-indigo-400 font-medium">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order-tracking.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Track Order</a>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-center">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-indigo-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">Our Services</h1>
+            <p class="text-xl max-w-2xl mx-auto">Creative Designs for Your Brand</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Design Solutions That Work</h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">We offer a comprehensive range of design services to help your brand stand out in the digital landscape.</p>
+            </div>
+            
+            <!-- Logo Design -->
+            <div id="logo-design" class="mb-20">
+                <h3 class="text-3xl font-bold mb-8 text-center">Logo Design</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <!-- Subcategory 1 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden transition duration-300 hover:shadow-xl">
+                        <div class="bg-indigo-500 h-48 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-drafting-compass text-4xl mb-2"></i>
+                                <h4 class="text-xl font-bold">Corporate Logo</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Professional logos for businesses and corporations</p>
+                            <a href="order-logo.html?subcategory=corporate" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Subcategory 2 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden transition duration-300 hover:shadow-xl">
+                        <div class="bg-purple-500 h-48 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-paw text-4xl mb-2"></i>
+                                <h4 class="text-xl font-bold">Brand Logo</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Creative logos for brands and startups</p>
+                            <a href="order-logo.html?subcategory=brand" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Subcategory 3 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden transition duration-300 hover:shadow-xl">
+                        <div class="bg-pink-500 h-48 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-heart text-4xl mb-2"></i>
+                                <h4 class="text-xl font-bold">Personal Logo</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Custom logos for personal use</p>
+                            <a href="order-logo.html?subcategory=personal" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <h4 class="text-2xl font-bold mb-4">About Our Logo Design Service</h4>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Create a memorable brand identity with our custom logo design services. Our designers work closely with you to develop a unique logo that represents your brand's values and resonates with your target audience.</p>
+                        <ul class="mb-6">
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>Multiple design concepts</span>
+                            </li>
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>Unlimited revisions</span>
+                            </li>
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>Vector formats included</span>
+                            </li>
+                        </ul>
+                        <a href="order-logo.html" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-md transition duration-300">Order Custom Logo</a>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-80"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Packaging Design -->
+            <div id="packaging-design" class="mb-20">
+                <h3 class="text-3xl font-bold mb-8 text-center">Packaging & Label Design</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <!-- Subcategory 1 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden transition duration-300 hover:shadow-xl">
+                        <div class="bg-green-500 h-48 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-box-open text-4xl mb-2"></i>
+                                <h4 class="text-xl font-bold">Product Packaging</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Complete packaging solutions for your products</p>
+                            <a href="order-packaging.html?subcategory=product" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Subcategory 2 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden transition duration-300 hover:shadow-xl">
+                        <div class="bg-teal-500 h-48 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-tag text-4xl mb-2"></i>
+                                <h4 class="text-xl font-bold">Label Design</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Custom labels for your products</p>
+                            <a href="order-packaging.html?subcategory=label" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Subcategory 3 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden transition duration-300 hover:shadow-xl">
+                        <div class="bg-cyan-500 h-48 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-wine-bottle text-4xl mb-2"></i>
+                                <h4 class="text-xl font-bold">Luxury Packaging</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Premium packaging for luxury products</p>
+                            <a href="order-packaging.html?subcategory=luxury" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:order-2 md:pl-8">
+                        <h4 class="text-2xl font-bold mb-4">About Our Packaging Design Service</h4>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Stand out on shelves with our eye-catching packaging and label designs. We create packaging solutions that not only protect your product but also tell your brand story and drive sales.</p>
+                        <ul class="mb-6">
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>3D mockups included</span>
+                            </li>
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>Print-ready files</span>
+                            </li>
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>Label design included</span>
+                            </li>
+                        </ul>
+                        <a href="order-packaging.html" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-md transition duration-300">Order Packaging Design</a>
+                    </div>
+                    <div class="md:w-1/2 md:order-1">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-80"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Web Design -->
+            <div id="web-design" class="mb-20">
+                <div class="flex flex-col md:flex-row items-center mb-8">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <h3 class="text-2xl font-bold mb-4">Web Design</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Modern, responsive websites that convert visitors into customers. Our web design services focus on creating visually stunning and highly functional websites that represent your brand online.</p>
+                        <ul class="mb-6">
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>Fully responsive design</span>
+                            </li>
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>SEO optimized</span>
+                            </li>
+                            <li class="flex items-center mb-2">
+                                <i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                                <span>Content management system</span>
+                            </li>
+                        </ul>
+                        <a href="order.html?service=web" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-md transition duration-300">Order Web Design</a>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-80"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Services -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="text-indigo-600 dark:text-indigo-400 text-3xl mb-4">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Company Profile Design</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Professional company profile designs that showcase your business values, services, and achievements in a compelling format.</p>
+                    <a href="order.html?service=profile" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="text-indigo-600 dark:text-indigo-400 text-3xl mb-4">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Social Media Post Packages</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Engaging social media content designed to increase your brand visibility and audience engagement across platforms.</p>
+                    <a href="order.html?service=social" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="text-indigo-600 dark:text-indigo-400 text-3xl mb-4">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Video Editing</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Professional video editing services to create compelling visual content for marketing, presentations, and social media.</p>
+                    <a href="order.html?service=video" class="text-indigo-600 dark:text-indigo-400 hover:underline">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-indigo-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Transform Your Brand?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Let's create something amazing together. Get started with our design services today.</p>
+            <a href="contact.html" class="bg-white text-indigo-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-full text-lg transition duration-300">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                        <h2 class="text-2xl font-bold">PixelStudio</h2>
+                    </div>
+                    <p class="mb-4">Creative Designs for Your Brand</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-400 hover:text-white">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="services.html#logo-design" class="text-gray-400 hover:text-white">Logo Design</a></li>
+                        <li><a href="services.html#packaging-design" class="text-gray-400 hover:text-white">Packaging Design</a></li>
+                        <li><a href="services.html#web-design" class="text-gray-400 hover:text-white">Web Design</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">View All Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-indigo-400"></i>
+                            <span>info@pixelstudio.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2 text-indigo-400"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-indigo-400"></i>
+                            <span>123 Design Street, Creative City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 PixelStudio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

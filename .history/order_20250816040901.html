@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Place your order for design services at PixelStudio. Select your service, package, and upload files to get started.">
+    <title>Order Services - PixelStudio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                    <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">PixelStudio</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition duration-300">Order Now</a>
+                    
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuButton" class="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 py-4">
+                <div class="flex flex-col space-y-3 px-4">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-center">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-indigo-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">Place Your Order</h1>
+            <p class="text-xl max-w-2xl mx-auto">Get Started with Our Design Services</p>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold mb-6 text-center">Order Form</h2>
+                <p class="text-gray-600 dark:text-gray-300 text-center mb-8">Fill out the form below to place your order. Our team will contact you shortly to discuss the details.</p>
+                
+                <form id="orderForm" class="space-y-8">
+                    <!-- Service Selection -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Select Service</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 hover:border-indigo-500 cursor-pointer service-option">
+                                <input type="radio" name="service" id="logo-design" value="logo" class="hidden">
+                                <label for="logo-design" class="flex items-center cursor-pointer">
+                                    <div class="bg-indigo-100 dark:bg-indigo-900 p-3 rounded-full mr-4">
+                                        <i class="fas fa-pencil-ruler text-indigo-600 dark:text-indigo-400 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Logo Design</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Create a memorable brand identity</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 hover:border-indigo-500 cursor-pointer service-option">
+                                <input type="radio" name="service" id="packaging-design" value="packaging" class="hidden">
+                                <label for="packaging-design" class="flex items-center cursor-pointer">
+                                    <div class="bg-indigo-100 dark:bg-indigo-900 p-3 rounded-full mr-4">
+                                        <i class="fas fa-box text-indigo-600 dark:text-indigo-400 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Packaging Design</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Stand out on shelves with eye-catching designs</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 hover:border-indigo-500 cursor-pointer service-option">
+                                <input type="radio" name="service" id="web-design" value="web" class="hidden">
+                                <label for="web-design" class="flex items-center cursor-pointer">
+                                    <div class="bg-indigo-100 dark:bg-indigo-900 p-3 rounded-full mr-4">
+                                        <i class="fas fa-globe text-indigo-600 dark:text-indigo-400 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Web Design</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Modern, responsive websites</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 hover:border-indigo-500 cursor-pointer service-option">
+                                <input type="radio" name="service" id="profile-design" value="profile" class="hidden">
+                                <label for="profile-design" class="flex items-center cursor-pointer">
+                                    <div class="bg-indigo-100 dark:bg-indigo-900 p-3 rounded-full mr-4">
+                                        <i class="fas fa-file-alt text-indigo-600 dark:text-indigo-400 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Company Profile Design</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Professional company profile designs</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 hover:border-indigo-500 cursor-pointer service-option">
+                                <input type="radio" name="service" id="social-media" value="social" class="hidden">
+                                <label for="social-media" class="flex items-center cursor-pointer">
+                                    <div class="bg-indigo-100 dark:bg-indigo-900 p-3 rounded-full mr-4">
+                                        <i class="fas fa-hashtag text-indigo-600 dark:text-indigo-400 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Social Media Posts</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Engaging social media content</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 hover:border-indigo-500 cursor-pointer service-option">
+                                <input type="radio" name="service" id="video-editing" value="video" class="hidden">
+                                <label for="video-editing" class="flex items-center cursor-pointer">
+                                    <div class="bg-indigo-100 dark:bg-indigo-900 p-3 rounded-full mr-4">
+                                        <i class="fas fa-video text-indigo-600 dark:text-indigo-400 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Video Editing</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Professional video editing services</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Package Selection -->
+                    <div id="packageSelection" class="hidden">
+                        <h3 class="text-xl font-bold mb-4">Select Package</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 hover:border-indigo-500 cursor-pointer package-option">
+                                <input type="radio" name="package" id="basic" value="basic" class="hidden">
+                                <label for="basic" class="cursor-pointer">
+                                    <h4 class="font-bold text-center mb-2">Basic</h4>
+                                    <div class="text-2xl font-bold text-center mb-2 price">$199</div>
+                                    <ul class="text-sm space-y-1">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>2 Initial Concepts</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>2 Revisions</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>High Resolution Files</span>
+                                        </li>
+                                    </ul>
+                                </label>
+                            </div>
+                            
+                            <div class="border-2 border-indigo-500 rounded-lg p-4 relative package-option">
+                                <div class="absolute top-0 right-0 bg-indigo-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">POPULAR</div>
+                                <input type="radio" name="package" id="standard" value="standard" class="hidden">
+                                <label for="standard" class="cursor-pointer">
+                                    <h4 class="font-bold text-center mb-2">Standard</h4>
+                                    <div class="text-2xl font-bold text-center mb-2 price">$399</div>
+                                    <ul class="text-sm space-y-1">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>4 Initial Concepts</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>Unlimited Revisions</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>All File Formats</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>Brand Style Guide</span>
+                                        </li>
+                                    </ul>
+                                </label>
+                            </div>
+                            
+                            <div class="border border-gray-300 dark:border-gray-600 rounded-lg p-4 hover:border-indigo-500 cursor-pointer package-option">
+                                <input type="radio" name="package" id="premium" value="premium" class="hidden">
+                                <label for="premium" class="cursor-pointer">
+                                    <h4 class="font-bold text-center mb-2">Premium</h4>
+                                    <div class="text-2xl font-bold text-center mb-2 price">$699</div>
+                                    <ul class="text-sm space-y-1">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>Unlimited Concepts</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>Unlimited Revisions</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>All File Formats + 3D Mockup</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>Complete Brand Identity</span>
+                                        </li>
+                                    </ul>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- File Upload -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Upload Files</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Upload any reference materials, logos, or documents that will help us understand your requirements.</p>
+                        <div class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                            <p class="mb-4">Drag & drop files here or click to browse</p>
+                            <input type="file" id="fileUpload" multiple class="hidden">
+                            <label for="fileUpload" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-md cursor-pointer transition duration-300">Choose Files</label>
+                            <div id="fileList" class="mt-4 text-left hidden">
+                                <h4 class="font-bold mb-2">Selected Files:</h4>
+                                <ul id="fileListItems" class="space-y-2"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Customer Information -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Your Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="customerName" class="block text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
+                                <input type="text" id="customerName" name="customerName" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-800">
+                            </div>
+                            
+                            <div>
+                                <label for="customerEmail" class="block text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+                                <input type="email" id="customerEmail" name="customerEmail" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-800">
+                            </div>
+                            
+                            <div>
+                                <label for="customerPhone" class="block text-gray-700 dark:text-gray-300 mb-2">Phone Number</label>
+                                <input type="tel" id="customerPhone" name="customerPhone" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-800">
+                            </div>
+                            
+                            <div>
+                                <label for="companyName" class="block text-gray-700 dark:text-gray-300 mb-2">Company Name</label>
+                                <input type="text" id="companyName" name="companyName" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-800">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label for="projectDetails" class="block text-gray-700 dark:text-gray-300 mb-2">Project Details</label>
+                            <textarea id="projectDetails" name="projectDetails" rows="4" placeholder="Please provide any additional details about your project, requirements, or preferences..." class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-800"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="text-center">
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-md transition duration-300">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Summary Modal -->
+    <div id="orderSummaryModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-4">Order Summary</h3>
+            <div class="mb-6">
+                <div class="flex justify-between mb-2">
+                    <span>Service:</span>
+                    <span id="summaryService" class="font-bold">Logo Design</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span>Package:</span>
+                    <span id="summaryPackage" class="font-bold">Standard</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span>Price:</span>
+                    <span id="summaryPrice" class="font-bold">$399</span>
+                </div>
+            </div>
+            <div class="flex justify-between">
+                <button id="editOrder" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-md transition duration-300">Edit</button>
+                <button id="confirmOrder" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                        <h2 class="text-2xl font-bold">PixelStudio</h2>
+                    </div>
+                    <p class="mb-4">Creative Designs for Your Brand</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-400 hover:text-white">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="services.html#logo-design" class="text-gray-400 hover:text-white">Logo Design</a></li>
+                        <li><a href="services.html#packaging-design" class="text-gray-400 hover:text-white">Packaging Design</a></li>
+                        <li><a href="services.html#web-design" class="text-gray-400 hover:text-white">Web Design</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">View All Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-indigo-400"></i>
+                            <span>info@pixelstudio.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2 text-indigo-400"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-indigo-400"></i>
+                            <span>123 Design Street, Creative City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 PixelStudio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Simple form handling for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Service selection
+            const serviceOptions = document.querySelectorAll('.service-option');
+            serviceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    serviceOptions.forEach(opt => {
+                        opt.classList.remove('border-indigo-500');
+                        opt.classList.add('border-gray-300', 'dark:border-gray-600');
+                    });
+                    
+                    // Add active class to clicked option
+                    this.classList.remove('border-gray-300', 'dark:border-gray-600');
+                    this.classList.add('border-indigo-500');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    
+                    // Show package selection for services that have packages
+                    const packageSelection = document.getElementById('packageSelection');
+                    if (radio.value === 'logo' || radio.value === 'packaging' || radio.value === 'web') {
+                        packageSelection.classList.remove('hidden');
+                    } else {
+                        packageSelection.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Package selection
+            const packageOptions = document.querySelectorAll('.package-option');
+            packageOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    packageOptions.forEach(opt => {
+                        opt.classList.remove('border-indigo-500');
+                        opt.classList.add('border-gray-300', 'dark:border-gray-600');
+                    });
+                    
+                    // Add active class to clicked option
+                    this.classList.remove('border-gray-300', 'dark:border-gray-600');
+                    this.classList.add('border-indigo-500');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                });
+            });
+            
+            // File upload
+            const fileUpload = document.getElementById('fileUpload');
+            const fileList = document.getElementById('fileList');
+            const fileListItems = document.getElementById('fileListItems');
+            
+            fileUpload.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    fileList.classList.remove('hidden');
+                    fileListItems.innerHTML = '';
+                    
+                    for (let i = 0; i < this.files.length; i++) {
+                        const li = document.createElement('li');
+                        li.className = 'flex items-center';
+                        li.innerHTML = `
+                            <i class="fas fa-file mr-2 text-gray-500"></i>
+                            <span>${this.files[i].name}</span>
+                        `;
+                        fileListItems.appendChild(li);
+                    }
+                } else {
+                    fileList.classList.add('hidden');
+                }
+            });
+            
+            // Form submission
+            const orderForm = document.getElementById('orderForm');
+            const orderSummaryModal = document.getElementById('orderSummaryModal');
+            
+            orderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get selected service
+                const selectedService = document.querySelector('input[name="service"]:checked');
+                if (!selectedService) {
+                    alert('Please select a service');
+                    return;
+                }
+                
+                // Get selected package (if applicable)
+                const selectedPackage = document.querySelector('input[name="package"]:checked');
+                
+                // Update summary
+                document.getElementById('summaryService').textContent = selectedService.nextElementSibling.querySelector('h4').textContent;
+                if (selectedPackage) {
+                    document.getElementById('summaryPackage').textContent = selectedPackage.nextElementSibling.querySelector('h4').textContent;
+                    document.getElementById('summaryPrice').textContent = selectedPackage.nextElementSibling.querySelector('.price').textContent;
+                } else {
+                    document.getElementById('summaryPackage').textContent = 'N/A';
+                    document.getElementById('summaryPrice').textContent = 'Custom';
+                }
+                
+                // Show summary modal
+                orderSummaryModal.classList.remove('hidden');
+                orderSummaryModal.classList.add('flex');
+            });
+            
+            // Edit order
+            document.getElementById('editOrder').addEventListener('click', function() {
+                orderSummaryModal.classList.add('hidden');
+                orderSummaryModal.classList.remove('flex');
+            });
+            
+            // Confirm order
+            document.getElementById('confirmOrder').addEventListener('click', function() {
+                alert('Order placed successfully! Our team will contact you shortly.');
+                orderSummaryModal.classList.add('hidden');
+                orderSummaryModal.classList.remove('flex');
+                orderForm.reset();
+                document.getElementById('packageSelection').classList.add('hidden');
+                fileList.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

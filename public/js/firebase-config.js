@@ -1,4 +1,4 @@
-// Firebase configuration - replace with your actual Firebase project config
+// Updated firebase-config.js
 const firebaseConfig = {
   apiKey: "AIzaSyBF4Gk9lZoIlRT7RlngTHzgbvvz2w-8ih4",
   authDomain: "pixelstudiolk12.firebaseapp.com",
@@ -24,7 +24,3 @@ window.firebaseStorage = storage;
 
 // Console log to confirm initialization
 console.log("Firebase initialized successfully");
-
-// For demonstration purposes, we're attaching Firebase to the window object
-// In a production environment, you might want to use a more secure approach
-window.firebase = firebase;

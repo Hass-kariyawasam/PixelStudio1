@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign up for PixelStudio - Creative Designs for Your Brand">
+    <title>Sign Up - PixelStudio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                    <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">PixelStudio</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order-tracking.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Track Order</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition duration-300">Order Now</a>
+                    
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuButton" class="md:hidden p-2 rounded-md text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-800 py-4">
+                <div class="flex flex-col space-y-3 px-4">
+                    <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                    <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+                    <a href="pricing.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+                    <a href="order-tracking.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Track Order</a>
+                    <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-center">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Signup Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 max-w-md">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h1 class="text-3xl font-bold text-center mb-8">Create Your Account</h1>
+                
+                <div id="signupError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+                
+                <form id="signupForm">
+                    <!-- Updated signup.html form section -->
+                    <div class="mb-4">
+                    <label for="username" class="block text-gray-700 dark:text-gray-300 mb-2">Username</label>
+                    <input type="text" id="username" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" required>
+                    </div>
+                    <div class="mb-4">
+                    <label for="fullName" class="block text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
+                    <input type="text" id="fullName" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+                    </div>
+                    <div class="mb-4">
+                    <label for="phone" class="block text-gray-700 dark:text-gray-300 mb-2">Phone Number</label>
+                    <input type="tel" id="phone" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                        <input type="password" id="password" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700" required>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">
+                        Sign Up
+                    </button>
+                </form>
+                
+                <div class="mt-6">
+                    <button id="googleSignup" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md transition duration-300 flex items-center justify-center">
+                        <i class="fab fa-google mr-2"></i> Sign Up with Google
+                    </button>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Already have an account? <a href="login.html" class="text-indigo-600 dark:text-indigo-400 hover:underline">Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                        <h2 class="text-2xl font-bold">PixelStudio</h2>
+                    </div>
+                    <p class="mb-4">Creative Designs for Your Brand</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-400 hover:text-white">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="services.html#logo-design" class="text-gray-400 hover:text-white">Logo Design</a></li>
+                        <li><a href="services.html#packaging-design" class="text-gray-400 hover:text-white">Packaging Design</a></li>
+                        <li><a href="services.html#web-design" class="text-gray-400 hover:text-white">Web Design</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">View All Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-indigo-400"></i>
+                            <span>info@pixelstudio.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2 text-indigo-400"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-indigo-400"></i>
+                            <span>123 Design Street, Creative City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 PixelStudio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if Firebase is initialized
+            if (typeof firebase === 'undefined') {
+                console.error('Firebase is not initialized');
+                return;
+            }
+            
+            const auth = firebase.auth();
+            const db = firebase.firestore();
+            
+            // Auth state observer
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    // User is signed in, redirect to home page
+                    window.location.href = 'index.html';
+                }
+            });
+            
+            // Signup form submission
+            const signupForm = document.getElementById('signupForm');
+            if (signupForm) {
+                signupForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    const signupError = document.getElementById('signupError');
+                    
+                    // Show loading state
+                    const signupButton = signupForm.querySelector('button[type="submit"]');
+                    const originalButtonText = signupButton.innerHTML;
+                    signupButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing up...';
+                    signupButton.disabled = true;
+                    
+                    auth.createUserWithEmailAndPassword(email, password)
+                        .then(userCredential => {
+                            // Signed up
+                            const user = userCredential.user;
+                            console.log('Signed up successfully:', user.email);
+                            
+                            // Save user data to Firestore
+                            return db.collection('users').doc(user.uid).set({
+                                name: name,
+                                email: email,
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                        })
+                        .then(() => {
+                            // User data saved successfully
+                            console.log('User data saved successfully');
+                            signupError.classList.add('hidden');
+                            window.location.href = 'index.html';
+                        })
+                        .catch(error => {
+                            console.error('Sign up error:', error.message);
+                            signupError.textContent = error.message;
+                            signupError.classList.remove('hidden');
+                        })
+                        .finally(() => {
+                            // Reset button state
+                            signupButton.innerHTML = originalButtonText;
+                            signupButton.disabled = false;
+                        });
+                });
+            }
+            
+            // Google signup
+            const googleSignup = document.getElementById('googleSignup');
+            if (googleSignup) {
+                googleSignup.addEventListener('click', function() {
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    const signupError = document.getElementById('signupError');
+                    
+                    // Show loading state
+                    const originalButtonText = googleSignup.innerHTML;
+                    googleSignup.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing up with Google...';
+                    googleSignup.disabled = true;
+                    
+                    auth.signInWithPopup(provider)
+                        .then(result => {
+                            // Signed in with Google
+                            const user = result.user;
+                            console.log('Signed in with Google:', user.email);
+                            
+                            // Save user data to Firestore
+                            return db.collection('users').doc(user.uid).set({
+                                name: user.displayName,
+                                email: user.email,
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                            }, { merge: true });
+                        })
+                        .then(() => {
+                            // User data saved successfully
+                            console.log('User data saved successfully');
+                            signupError.classList.add('hidden');
+                            window.location.href = 'index.html';
+                        })
+                        .catch(error => {
+                            console.error('Google sign up error:', error.message);
+                            signupError.textContent = error.message;
+                            signupError.classList.remove('hidden');
+                        })
+                        .finally(() => {
+                            // Reset button state
+                            googleSignup.innerHTML = originalButtonText;
+                            googleSignup.disabled = false;
+                        });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

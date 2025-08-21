@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PixelStudio - Creative Designs for Your Brand. Professional design services for logos, packaging, web design, and more.">
+    <title>PixelStudio - Creative Designs for Your Brand</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <!-- Header -->
+    <!-- Enhanced Header Section -->
+    <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+        <!-- Logo and Search Bar -->
+        <div class="flex items-center flex-1">
+            <div class="flex items-center mr-8">
+            <a href="index.html" class="flex items-center">
+                <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">PixelStudio</h1>
+            </a>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-lg relative">
+            <input type="text" placeholder="Search for services..." class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-l-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+            <select class="border-l border-gray-300 dark:border-gray-600 px-4 py-2 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option>All Categories</option>
+                <option>Logo Design</option>
+                <option>Website Design</option>
+                <option>Social Media</option>
+                <option>Packaging</option>
+            </select>
+            <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-r-md transition duration-300">
+                <i class="fas fa-search"></i>
+            </button>
+            </div>
+        </div>
+        
+        <!-- Navigation and User Area -->
+        <div class="flex items-center space-x-4">
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex space-x-6">
+            <a href="index.html" class="text-indigo-600 dark:text-indigo-400 font-medium">Home</a>
+            <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+            <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+            <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+            <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+            </nav>
+            
+            <!-- User Actions -->
+            <div class="flex items-center space-x-3">
+            <!-- Dark Mode Toggle -->
+            <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                <i class="fas fa-moon dark:hidden"></i>
+                <i class="fas fa-sun hidden dark:block"></i>
+            </button>
+            
+            <!-- Messages Icon -->
+            <button class="relative p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" id="messagesBtn">
+                <i class="fas fa-envelope text-gray-600 dark:text-gray-300"></i>
+                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+            </button>
+            
+            <!-- Notifications Icon -->
+            <button class="relative p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" id="notificationsBtn">
+                <i class="fas fa-bell text-gray-600 dark:text-gray-300"></i>
+                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">5</span>
+            </button>
+            
+            <!-- Cart Icon -->
+            <button class="relative p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" id="cartBtn">
+                <i class="fas fa-shopping-cart text-gray-600 dark:text-gray-300"></i>
+                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">2</span>
+            </button>
+            
+            <!-- Profile Section -->
+            <div class="relative" id="userSection">
+                <!-- Logged out state -->
+                <div id="loggedOutSection" class="logged-out flex items-center space-x-2">
+                <a href="login.html" class="text-indigo-600 dark:text-indigo-400 hover:underline">Login</a>
+                <a href="signup.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition duration-300">Sign Up</a>
+                </div>
+                
+                <!-- Logged in state -->
+                <div id="loggedInSection" class="logged-in hidden">
+                <button id="profileButton" class="flex items-center space-x-2 focus:outline-none">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white">
+                    <i class="fas fa-user"></i>
+                    </div>
+                    <span id="userName" class="hidden md:block font-medium"></span>
+                    <i class="fas fa-chevron-down text-sm"></i>
+                </button>
+                
+                <!-- Profile Dropdown -->
+                <div id="profileDropdown" class="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 hidden z-50">
+                    <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+                    <p class="text-sm font-medium text-gray-900 dark:text-white" id="userEmailDisplay"></p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Member since <span id="memberSince"></span></p>
+                    </div>
+                    <a href="profile.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-user-edit mr-2"></i>Edit Profile
+                    </a>
+                    <a href="order-tracking.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-truck mr-2"></i>Order Tracking
+                    </a>
+                    <a href="cart.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-shopping-cart mr-2"></i>Cart
+                    </a>
+                    <a href="favorites.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-heart mr-2"></i>Favorites
+                    </a>
+                    <div class="border-t border-gray-200 dark:border-gray-700"></div>
+                    <button class="logout-btn block w-full text-left px-4 py-2 text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+                </div>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button id="mobileMenuButton" class="lg:hidden p-2 rounded-md text-gray-700 dark:text-gray-300">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            </div>
+        </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-white dark:bg-gray-800 py-4">
+        <div class="flex flex-col space-y-3 px-4">
+            <!-- Mobile Search -->
+            <div class="flex mb-4">
+            <input type="text" placeholder="Search..." class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-l-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-700">
+            <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-r-md">
+                <i class="fas fa-search"></i>
+            </button>
+            </div>
+            
+            <a href="index.html" class="text-indigo-600 dark:text-indigo-400 font-medium">Home</a>
+            <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+            <a href="services.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a>
+            <a href="portfolio.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Portfolio</a>
+            <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+            
+            <!-- Logged out mobile menu items -->
+            <div class="logged-out flex flex-col space-y-2">
+            <a href="login.html" class="text-indigo-600 dark:text-indigo-400">Login</a>
+            <a href="signup.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-center">Sign Up</a>
+            </div>
+            
+            <!-- Logged in mobile menu items -->
+            <div class="logged-in hidden flex flex-col space-y-2">
+            <a href="profile.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">My Profile</a>
+            <a href="orders.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">My Orders</a>
+            <a href="cart.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Cart</a>
+            <a href="favorites.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Favorites</a>
+            <button class="logout-btn text-red-600 dark:text-red-400 text-left">Logout</button>
+            </div>
+            
+            <a href="order.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-center">Order Now</a>
+        </div>
+        </div>
+    </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-indigo-600 to-purple-700 text-white overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full bg-repeat" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMwIDE1QzIyLjA0NjkgMTUgMTUgMjIuMDQ2OSAxNSAzMEMxNSAzNy45NTMxIDIyLjA0NjkgNDUgMzAgNDVDMzcuOTUzMSA0NSA0NSAzNy45NTMxIDQ1IDMwQzQ1IDIyLjA0NjkgMzcuOTUzMSAxNSAzMCAxNVoiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4=');"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-24 md:py-32 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Creative Designs for <span class="text-yellow-300">Your Brand</span>
+                    </h1>
+                    <p class="text-xl mb-8 max-w-lg text-indigo-100">
+                        Transform your vision into stunning visual experiences with our professional design services
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="services.html" class="bg-white text-indigo-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-full text-lg transition duration-300 shadow-lg">
+                            Explore Services
+                        </a>
+                        <a href="portfolio.html" class="bg-transparent border-2 border-white hover:bg-white/10 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                            View Portfolio
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 bg-white rounded-full absolute -top-6 -left-6 opacity-10"></div>
+                        <div class="w-64 h-64 md:w-80 md:h-80 bg-yellow-400 rounded-full absolute -bottom-6 -right-6 opacity-10"></div>
+                        <div class="relative bg-gray-200 border-2 border-dashed rounded-xl w-64 h-64 md:w-80 md:h-80 overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-paint-brush text-4xl text-indigo-500 mb-4"></i>
+                                    <p class="text-gray-600 font-bold">Creative Design</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- My Works Section -->
+    <section class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">My Works</h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Explore our portfolio of successful projects that showcase our design expertise
+                </p>
+            </div>
+            
+            <!-- Portfolio Categories -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active bg-indigo-600 text-white px-6 py-2 rounded-full transition duration-300">
+                    All Works
+                </button>
+                <button class="filter-btn bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 px-6 py-2 rounded-full transition duration-300">
+                    Logo Design
+                </button>
+                <button class="filter-btn bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 px-6 py-2 rounded-full transition duration-300">
+                    Packaging
+                </button>
+                <button class="filter-btn bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 px-6 py-2 rounded-full transition duration-300">
+                    Web Design
+                </button>
+                <button class="filter-btn bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 px-6 py-2 rounded-full transition duration-300">
+                    Social Media
+                </button>
+            </div>
+            
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolio Item 1 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="relative">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">TechBrand Logo</h3>
+                                <p class="text-sm">Modern logo design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 2 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="relative">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Organic Packaging</h3>
+                                <p class="text-sm">Eco-friendly design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 3 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="relative">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Restaurant Website</h3>
+                                <p class="text-sm">Responsive design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 4 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="relative">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Fitness Brand</h3>
+                                <p class="text-sm">Dynamic logo design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 
+                <!-- Portfolio Item 5 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="relative">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Fashion Campaign</h3>
+                                <p class="text-sm">Social media design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 6 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="relative">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Beverage Branding</h3>
+                                <p class="text-sm">Complete branding</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="portfolio.html" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 shadow-lg">
+                    View Full Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Our Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-indigo-600 dark:text-indigo-400 text-4xl mb-4">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Logo Design</h3>
+                    <p class="mb-4">Create a memorable brand identity with our custom logo design packages.</p>
+                    <a href="services.html#logo-design" class="text-indigo-600 dark:text-indigo-400 hover:underline">Learn More</a>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-indigo-600 dark:text-indigo-400 text-4xl mb-4">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Packaging Design</h3>
+                    <p class="mb-4">Stand out on shelves with our eye-catching packaging and label designs.</p>
+                    <a href="services.html#packaging-design" class="text-indigo-600 dark:text-indigo-400 hover:underline">Learn More</a>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <div class="text-indigo-600 dark:text-indigo-400 text-4xl mb-4">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Web Design</h3>
+                    <p class="mb-4">Modern, responsive websites that convert visitors into customers.</p>
+                    <a href="services.html#web-design" class="text-indigo-600 dark:text-indigo-400 hover:underline">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="services.html" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">View All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Preview -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Work</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="rounded-lg overflow-hidden shadow-lg">
+                    <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64" />
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-lg">
+                    <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64" />
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-lg">
+                    <div class="bg-gray-300 border-2 border-dashed rounded-xl w-full h-64" />
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="portfolio.html" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">View Full Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our Clients Say</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-16 h-16" />
+                        <div class="ml-4">
+                            <h3 class="font-bold text-lg">Alex Johnson</h3>
+                            <div class="text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 italic">"PixelStudio transformed our brand with an amazing logo design that perfectly captures our vision. The team was professional, creative, and delivered exactly what we needed."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-indigo-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Elevate Your Brand?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Let's create something amazing together. Get started with our design services today.</p>
+            <a href="order.html" class="bg-white text-indigo-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-full text-lg transition duration-300">Place Your Order</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-indigo-600 text-white font-bold text-xl p-2 rounded mr-2">PS</div>
+                        <h2 class="text-2xl font-bold">PixelStudio</h2>
+                    </div>
+                    <p class="mb-4">Creative Designs for Your Brand</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="portfolio.html" class="text-gray-400 hover:text-white">Portfolio</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="services.html#logo-design" class="text-gray-400 hover:text-white">Logo Design</a></li>
+                        <li><a href="services.html#packaging-design" class="text-gray-400 hover:text-white">Packaging Design</a></li>
+                        <li><a href="services.html#web-design" class="text-gray-400 hover:text-white">Web Design</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white">View All Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-indigo-400"></i>
+                            <span>info@pixelstudio.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2 text-indigo-400"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-indigo-400"></i>
+                            <span>123 Design Street, Creative City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 PixelStudio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
